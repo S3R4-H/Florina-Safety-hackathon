@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Florina &middot; Digital Florist &amp; Botanical Companion</title>
+  <title>Florina Safety &middot; Plant Toxicity &amp; Botanical Safety Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
@@ -20,14 +20,9 @@
       --accent-sage: #3b5a3f;
       --accent-warn: #8c2d19;
       --border-ink: #bfa98a;
-      --tape-color: rgba(238, 224, 195, 0.78);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--parchment-bg);
@@ -40,1100 +35,1238 @@
       font-family: 'EB Garamond', Georgia, serif;
       font-size: 18px;
       line-height: 1.55;
-      overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    .wall-wrapper {
-      max-width: 1440px;
+    .page-wrap {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 24px 20px 60px;
-      position: relative;
+      padding: 36px 20px 64px;
     }
 
-    /* "Pasted on a Wall" Picture Style — Strictly Just the Photo */
-    .pasted-card {
-      padding: 0;
-      background: transparent;
-      border: none;
-      box-shadow:
-        0 8px 20px rgba(44, 32, 24, 0.18),
-        0 2px 5px rgba(44, 32, 24, 0.12);
-      position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .pasted-card:hover {
-      transform: translateY(-4px) rotate(0deg) scale(1.02) !important;
-      box-shadow: 0 14px 28px rgba(44, 32, 24, 0.24);
-      z-index: 10;
-    }
-    .pasted-card::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 64px;
-      height: 20px;
-      background: var(--tape-color);
-      border-left: 1px dashed rgba(160, 135, 100, 0.45);
-      border-right: 1px dashed rgba(160, 135, 100, 0.45);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-      pointer-events: none;
-    }
-    .pasted-card img {
-      width: 100%;
-      display: block;
-      border: none;
-    }
-
-    /* HERO WALL HEADER */
-    .hero-wall {
-      display: grid;
-      grid-template-columns: 268px 1fr 268px;
-      gap: 24px;
-      align-items: center;
-      margin-bottom: 24px;
-      padding: 18px 16px;
-      border: 2px double var(--border-ink);
-      background: rgba(250, 245, 232, 0.72);
-    }
-    @media (max-width: 1050px) {
-      .hero-wall {
-        grid-template-columns: 1fr;
-      }
-      .scroll-card {
-        max-width: 320px;
-        margin: 0 auto;
-      }
-    }
-
-    .hero-center {
+    /* Clean Typographic Header (No Vintage Scroll Images) */
+    .site-header {
       text-align: center;
-      padding: 10px 18px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--border-ink);
     }
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.85rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent-crimson);
-      border-bottom: 1px solid var(--accent-gold);
-      padding-bottom: 3px;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-    .hero-title {
-      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
-      font-size: 4rem;
-      letter-spacing: 0.08em;
+    .site-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 2.5rem;
       color: var(--ink-dark);
-      line-height: 1.05;
-      text-shadow: 1px 2px 0 rgba(176, 137, 70, 0.25);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
     }
-    .hero-subtitle {
+    .site-subtitle {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
+      font-size: 1.2rem;
       font-style: italic;
       color: var(--ink-muted);
-      margin-top: 8px;
-      margin-bottom: 14px;
-    }
-    .hero-mission {
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 1.05rem;
-      color: var(--ink-dark);
     }
 
-    /* TOP WALL GARLAND: 7 Pasted Flower Pictures */
-    .acrostic-garland {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-      padding: 6px 4px;
-    }
-    @media (max-width: 1100px) {
-      .acrostic-garland {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    @media (max-width: 640px) {
-      .acrostic-garland {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    /* NAVIGATION TABS */
-    .chapter-nav {
+    /* Simple 3-Tab Navigation */
+    .tabs {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 28px;
-      border-bottom: 2px double var(--border-ink);
-      padding-bottom: 16px;
-    }
-    .chapter-btn {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      padding: 10px 26px;
-      background: var(--parchment-card);
-      color: var(--ink-dark);
-      border: 1px solid var(--border-ink);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 3px 6px rgba(44, 32, 24, 0.08);
-    }
-    .chapter-btn:hover {
-      background: #efe2c9;
-    }
-    .chapter-btn.active {
-      background: var(--accent-crimson);
-      color: #fdf9ef;
-      border-color: #541619;
-      box-shadow: 0 4px 12px rgba(124, 37, 41, 0.3);
-    }
-
-    /* MAIN CONTENT LAYOUT WITH FULL-HEIGHT SIDEBAR WALL COLLAGES */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 205px 1fr 205px;
-      gap: 28px;
-      align-items: stretch;
-    }
-    @media (max-width: 1180px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .side-wall-col {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 18px;
-      }
-    }
-    .side-wall-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 48px;
-      padding: 12px 0 24px;
-    }
-
-    /* MAIN CENTER PANEL */
-    .book-panel {
-      background: var(--parchment-card);
-      border: 2px double var(--border-ink);
-      padding: 28px;
-      box-shadow: 0 8px 28px rgba(44, 32, 24, 0.10);
-      min-height: 620px;
-    }
-    .tab-section {
-      display: none;
-    }
-    .tab-section.active {
-      display: block;
-    }
-
-    .section-header {
-      border-bottom: 1px solid var(--border-ink);
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-    }
-    .section-header h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
-      color: var(--ink-dark);
-    }
-    .section-header p {
-      color: var(--ink-muted);
-      font-size: 1.02rem;
-    }
-
-    /* UPLOAD & SAMPLE PICKER */
-    .classifier-top-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 22px;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 26px;
     }
-    @media (max-width: 820px) {
-      .classifier-top-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .upload-box {
-      border: 2px dashed var(--accent-gold);
-      background: #f6eedc;
-      padding: 22px;
-      text-align: center;
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-    }
-    .upload-box input[type="file"] {
-      display: none;
-    }
-    .btn-vintage {
-      display: inline-block;
-      background: var(--accent-crimson);
-      color: #fdf9ef;
+    .tab-btn {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       padding: 9px 22px;
-      border: 1px solid #4d1518;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-ink);
+      background: var(--parchment-card);
+      color: var(--ink-dark);
       cursor: pointer;
-      border-radius: 3px;
-      transition: background 0.2s;
+      transition: all 0.18s ease;
     }
-    .btn-vintage:hover {
-      background: #5e1a1d;
-    }
-    .preview-thumb {
-      max-width: 190px;
-      max-height: 170px;
-      border: 2px solid var(--border-ink);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-      display: none;
-      margin-top: 6px;
+    .tab-btn:hover { background: var(--parchment-deep); }
+    .tab-btn.active {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #faf5e8;
     }
 
-    .samples-box {
-      background: #f6eedc;
-      border: 1px solid var(--border-ink);
-      padding: 16px;
-      border-radius: 4px;
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Parchment Card */
+    .card {
+      background: var(--parchment-card);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(44, 32, 24, 0.08);
+      margin-bottom: 22px;
     }
-    .samples-box h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
       color: var(--ink-dark);
+      margin-bottom: 4px;
     }
-    .samples-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
     }
-    @media (max-width: 560px) {
-      .samples-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+
+    /* Mode Switch inside Scan Tab (Single vs Bouquet) */
+    .mode-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--border-ink);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: var(--parchment-bg);
     }
-    .sample-item {
+    .mode-btn {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
       cursor: pointer;
-      padding: 0;
-      border: 2px solid transparent;
-      transition: transform 0.15s, border-color 0.15s;
     }
-    .sample-item:hover, .sample-item.selected {
-      transform: translateY(-2px);
+    .mode-btn.active {
+      background: var(--accent-sage);
+      color: #faf5e8;
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-ink);
+      border-radius: 8px;
+      padding: 28px 18px;
+      text-align: center;
+      background: var(--parchment-bg);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
       border-color: var(--accent-crimson);
-      box-shadow: 0 3px 8px rgba(124, 37, 41, 0.25);
+      background: var(--parchment-deep);
     }
-    .sample-item img {
+    .dropzone-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .dropzone-hint {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sample Blooms */
+    .sample-label {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .sample-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+    }
+    .sample-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1px solid var(--border-ink);
+      border-radius: 6px;
+      background: var(--parchment-bg);
+      color: var(--ink-dark);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .sample-btn:hover { background: var(--parchment-deep); }
+    .sample-btn img {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-FATAL { background: #5c1216; color: #fff; }
+    .badge-TOXIC { background: var(--accent-crimson); color: #fff; }
+    .badge-IRRITANT { background: var(--accent-gold); color: #2c2018; }
+    .badge-SAFE { background: var(--accent-sage); color: #fff; }
+    .badge-CAUTION { background: #8a5a1b; color: #fff; }
+    .badge-soft {
+      background: var(--parchment-deep);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-ink);
+      text-transform: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-ink);
+      background: var(--parchment-bg);
+      color: var(--ink-dark);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--parchment-deep); }
+    .btn-primary {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #faf5e8;
+    }
+    .btn-primary:hover { background: #2f4933; }
+    .btn-danger {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #faf5e8;
+    }
+    .btn-danger:hover { background: #631d20; }
+    .btn-sm { padding: 5px 12px; font-size: 0.92rem; }
+
+    /* Care & Safety Card */
+    .triage-strip {
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 1.5px solid var(--border-ink);
+      background: var(--parchment-bg);
+    }
+    .triage-FATAL, .triage-TOXIC {
+      border-color: var(--accent-crimson);
+      background: #f8ebe8;
+    }
+    .triage-IRRITANT, .triage-CAUTION {
+      border-color: var(--accent-gold);
+      background: #f9f2e1;
+    }
+    .triage-SAFE {
+      border-color: var(--accent-sage);
+      background: #edf3ec;
+    }
+    .triage-headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+
+    .care-header {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .photo-frame {
+      border: 1.5px solid var(--border-ink);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--parchment-deep);
+    }
+    .photo-frame img {
       width: 100%;
-      height: 76px;
+      height: 205px;
       object-fit: cover;
       display: block;
     }
-
-    /* TOP MATCHES BARS */
-    .preds-banner {
-      background: #f4ead5;
-      border: 1px solid var(--border-ink);
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      border-radius: 4px;
-    }
-    .pred-row {
-      display: grid;
-      grid-template-columns: 240px 1fr 80px;
-      gap: 12px;
+    .photo-bar {
+      padding: 6px 8px;
+      display: flex;
       align-items: center;
-      margin: 8px 0;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 3px;
-    }
-    .pred-row:hover {
-      background: rgba(176, 137, 70, 0.14);
-    }
-    @media (max-width: 640px) {
-      .pred-row {
-        grid-template-columns: 1fr;
-      }
-    }
-    .bar-track {
-      background: #e2d3b7;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));
-      height: 100%;
-    }
-
-    /* DIGITAL FLORIST SPECIMEN CARD */
-    .specimen-card {
-      background: #fdfaf2;
-      border: 2px solid var(--accent-gold);
-      padding: 24px;
-      box-shadow: 0 6px 18px rgba(44, 32, 24, 0.09);
-    }
-    .specimen-top {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 2px double var(--border-ink);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-    .specimen-top h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      color: var(--ink-dark);
-    }
-    .latin-subtitle {
-      font-style: italic;
-      color: var(--ink-muted);
-      font-size: 1.2rem;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .florist-badge {
-      padding: 5px 12px;
-      border-radius: 3px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-    .badge-warn {
-      background: #fbe5e1;
-      color: #7c1d15;
-      border-color: #d99b94;
-    }
-    .badge-safe {
-      background: #e5f0e6;
-      color: #264a29;
-      border-color: #9ec0a1;
-    }
-    .badge-neutral {
-      background: #efe4ce;
-      color: var(--ink-dark);
-      border-color: #cbb48e;
-    }
-
-    .florist-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 760px) {
-      .florist-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .florist-box {
-      background: #f7efe0;
-      border: 1px solid #d8c6a8;
-      padding: 14px 16px;
-      border-radius: 3px;
-    }
-    .florist-box h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      color: var(--accent-crimson);
-      border-bottom: 1px solid #dfd0b6;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-    }
-    .kv-line {
-      margin-bottom: 6px;
-      font-size: 0.96rem;
-    }
-    .kv-line strong {
-      color: var(--ink-dark);
-    }
-
-    .source-links-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 12px;
+      font-size: 0.85rem;
+      background: var(--parchment-bg);
       border-top: 1px solid var(--border-ink);
     }
-    .source-link {
-      font-size: 0.9rem;
-      color: var(--accent-crimson);
-      text-decoration: none;
-      padding: 5px 12px;
-      border: 1px solid var(--accent-crimson);
-      border-radius: 3px;
-      background: #fdf9ef;
-      transition: all 0.15s;
-    }
-    .source-link:hover {
-      background: var(--accent-crimson);
-      color: #fdf9ef;
-    }
 
-    /* SEARCH & FILTER BAR */
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(4, 1fr);
-      gap: 10px;
-      background: #f4ead5;
-      border: 1px solid var(--border-ink);
-      padding: 14px;
-      margin-bottom: 18px;
-      border-radius: 4px;
+    .species-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
     }
-    @media (max-width: 960px) {
-      .filter-bar {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .filter-bar input, .filter-bar select {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 1rem;
-      padding: 8px 10px;
-      background: #fdfaf2;
-      border: 1px solid #bfa98a;
-      color: var(--ink-dark);
-      width: 100%;
-    }
-
-    /* FLOWER DIRECTORY CARDS */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 14px;
-    }
-    .mini-flower-card {
-      background: #fdfaf2;
-      border: 1px solid #d5c3a6;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .mini-flower-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-crimson);
-      box-shadow: 0 6px 14px rgba(44, 32, 24, 0.12);
-    }
-    .mini-flower-card h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      color: var(--ink-dark);
-    }
-    .mini-latin {
+    .species-sci {
       font-style: italic;
       color: var(--ink-muted);
-      font-size: 0.92rem;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    /* MODAL */
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .status-cell {
+      border: 1px solid var(--border-ink);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--parchment-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .detail-box {
+      border: 1px solid var(--border-ink);
+      border-radius: 7px;
+      padding: 12px 14px;
+      background: var(--parchment-bg);
+    }
+    .detail-box h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-crimson);
+      margin-bottom: 4px;
+    }
+
+    .disposal-box {
+      margin-top: 14px;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 13px 16px;
+      background: #f9f2e1;
+    }
+    .disposal-box h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+    .disposal-cite {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .lookalike-box {
+      margin-top: 14px;
+      border: 1.5px solid var(--accent-crimson);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #f8ebe8;
+    }
+    .lookalike-box h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--accent-crimson);
+      margin-bottom: 6px;
+    }
+    .lookalike-row {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-ink);
+    }
+
+    .read-more {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .read-more a { color: var(--accent-crimson); margin-right: 12px; }
+
+    /* Bouquet Cropper */
+    .cropper-stage {
+      display: inline-block;
+      max-width: 100%;
+      border: 1.5px solid var(--border-ink);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #2c2018;
+      user-select: none;
+      touch-action: none;
+    }
+    #bouquetCanvas { display: block; max-width: 100%; cursor: crosshair; }
+    .stem-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .stem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-ink);
+      background: var(--parchment-bg);
+      font-size: 0.92rem;
+    }
+    .stem-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent-crimson);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Filter & Directory */
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-row input, .filter-row select {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-ink);
+      border-radius: 6px;
+      background: var(--parchment-bg);
+      color: var(--ink-dark);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1rem;
+    }
+    .filter-row input { flex: 1; min-width: 210px; }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+    }
+    .plant-tile {
+      background: var(--parchment-bg);
+      border: 1px solid var(--border-ink);
+      border-radius: 8px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .plant-tile:hover { background: var(--parchment-deep); border-color: var(--accent-crimson); }
+    .tile-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+    .tile-sci { font-style: italic; font-size: 0.9rem; color: var(--ink-muted); }
+
+    /* Modals (Printable Safety Tag & Emergency Vet/Clinic Card) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 20, 14, 0.68);
+      background: rgba(44, 32, 24, 0.55);
       display: none;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 20px;
-      z-index: 1000;
+      z-index: 100;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-content {
-      max-width: 880px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
       background: var(--parchment-card);
-      border: 3px double var(--accent-gold);
-      padding: 24px;
-      position: relative;
-      box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+      border: 2px solid var(--border-ink);
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(44, 32, 24, 0.25);
     }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      font-size: 1.6rem;
-      background: none;
-      border: none;
-      color: var(--ink-dark);
-      cursor: pointer;
+
+    .safety-tag-sheet {
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+      margin: 12px 0 16px;
     }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid var(--border-ink);
+      border-top-color: var(--accent-crimson);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .center-msg { text-align: center; padding: 30px 16px; color: var(--ink-muted); }
 
     footer {
       text-align: center;
-      margin-top: 44px;
-      padding-top: 20px;
-      border-top: 2px double var(--border-ink);
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-ink);
+      font-size: 0.92rem;
       color: var(--ink-muted);
-      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .care-header, .status-row, .detail-grid { grid-template-columns: 1fr; }
+      .site-title { font-size: 2rem; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      .modal-backdrop.open, .modal-backdrop.open * { visibility: visible; }
+      .modal-backdrop.open { position: absolute; inset: 0; background: #fff; padding: 0; align-items: start; }
+      .no-print { display: none !important; }
+      .modal-card { border: none; box-shadow: none; background: #fff; max-width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="wall-wrapper">
-
-    <!-- TOP HERO WALL: Pasted Quote Scroll + Title + Pasted FLORINA Scroll (Pure Pictures Only) -->
-    <header class="hero-wall">
-      <div class="pasted-card scroll-card" style="transform: rotate(-2.2deg);">
-        <img src="/assets/acrostic/quote_scroll.jpg" alt="John Harrigan Quote Scroll" />
-      </div>
-
-      <div class="hero-center">
-        <span class="hero-badge">Digital Florist &amp; Botanical Guide</span>
-        <h1 class="hero-title">FLORINA</h1>
-        <p class="hero-subtitle">Know what your flowers mean, how to use them, and whether they are safe.</p>
-        <p class="hero-mission">
-          Upload a flower photo, or search our florist directory, to check pet &amp; child toxicity, bee &amp; pollinator attraction, vase &amp; garden uses, and authentic 1884 flower language.
-        </p>
-      </div>
-
-      <div class="pasted-card scroll-card" style="transform: rotate(2.1deg);">
-        <img src="/assets/acrostic/florina_scroll.jpg" alt="FLORINA Acrostic Scroll" />
-      </div>
+  <div class="page-wrap">
+    <header class="site-header">
+      <h1 class="site-title">Florina Safety</h1>
+      <p class="site-subtitle">Proactive Plant Toxicity Guide, Bouquet Auditor &amp; Printable Safety Tags</p>
     </header>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="chapter-nav">
-      <button class="chapter-btn active" onclick="switchTab('tab-classifier', this)">Identify a Flower</button>
-      <button class="chapter-btn" onclick="switchTab('tab-florist', this)">Ask the Florist (Search &amp; Filter)</button>
-      <button class="chapter-btn" onclick="switchTab('tab-directory', this)">Flower Directory (A–Z)</button>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="scan">Scan Plant or Bouquet</button>
+      <button class="tab-btn" data-tab="search">Search &amp; Filter</button>
+      <button class="tab-btn" data-tab="directory">Plant Directory (A-Z)</button>
     </nav>
 
-    <!-- WORKSPACE WITH 7 PASTED PHOTOS DOWN THE LEFT WALL & 7 DOWN THE RIGHT WALL -->
-    <div class="workspace-grid">
+    <!-- TAB 1: SCAN PLANT OR MIXED BOUQUET -->
+    <section id="tab-scan" class="tab-panel active">
+      <div class="card">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeSingleBtn">Single Plant</button>
+          <button class="mode-btn" id="modeBouquetBtn">Mixed Bouquet / Garden</button>
+        </div>
 
-      <!-- Left Wall Margin: 7 Pasted Flower Photos (F-L-O-R-I-N-A Set 1) Spaced Top to Bottom -->
-      <aside class="side-wall-col">
-        <div class="pasted-card" style="transform: rotate(-2.5deg) translateX(-4px);">
-          <img src="/assets/acrostic/f_forget_me_not_1.jpg" alt="Forget-Me-Not" />
+        <!-- Single Plant Mode -->
+        <div id="singleModeArea">
+          <div class="dropzone" id="singleDropzone">
+            <input type="file" id="singleFileInput" accept="image/*" hidden />
+            <div class="dropzone-title">Upload a Flower or Plant Photo</div>
+            <div class="dropzone-hint">Clear close-ups work best &middot; Returns instant toxicity card, safe disposal, and safety tag</div>
+          </div>
         </div>
-        <div class="pasted-card" style="transform: rotate(2.1deg) translateX(6px);">
-          <img src="/assets/acrostic/l_lilac_purple_1.jpg" alt="Purple Lilac" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(-1.6deg) translateX(-3px);" onclick="openFlowerById(48)">
-          <img src="/assets/acrostic/o_ox_eye_1.jpg" alt="Ox Eye Daisy" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(2.4deg) translateX(5px);">
-          <img src="/assets/acrostic/r_ragged_robin_1.jpg" alt="Ragged Robin" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(-2.1deg) translateX(-5px);">
-          <img src="/assets/acrostic/i_ivy_1.jpg" alt="English Ivy" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(1.8deg) translateX(4px);">
-          <img src="/assets/acrostic/n_nightshade_1.jpg" alt="Nightshade" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(-2.0deg) translateX(-3px);">
-          <img src="/assets/acrostic/a_almond_flowering_1.jpg" alt="Flowering Almond" />
-        </div>
-      </aside>
 
-      <!-- CENTER INTERACTIVE PANEL -->
-      <main class="book-panel">
-
-        <!-- TAB 1: IDENTIFY A FLOWER -->
-        <section id="tab-classifier" class="tab-section active">
-          <div class="section-header">
-            <h2>Identify a Flower Photo</h2>
-            <p>Upload a photo of a flower to view its florist care card, safety warnings, uses, and meaning.</p>
+        <!-- Mixed Bouquet Mode -->
+        <div id="bouquetModeArea" style="display:none;">
+          <p class="section-sub" style="margin-bottom:12px;">
+            Upload a photo of a mixed bouquet or garden bed, drag boxes around each bloom, and audit all stems together.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <label class="btn btn-primary" style="cursor:pointer;">
+              Upload Bouquet Photo
+              <input type="file" id="bouquetFileInput" accept="image/*" hidden />
+            </label>
+            <button class="btn" id="addFullFrameBtn" disabled>Add Whole Photo</button>
+            <button class="btn" id="clearBoxesBtn" disabled>Clear</button>
+            <button class="btn btn-danger" id="runBouquetAuditBtn" disabled>Audit Marked Blooms</button>
           </div>
 
-          <div class="upload-box" style="max-width: 560px; margin: 0 auto 26px;">
-            <p><strong>Upload a Flower Photo</strong></p>
-            <p style="font-size: 0.9rem; color: var(--ink-muted);">JPG, PNG, or WEBP</p>
-            <label class="btn-vintage" for="photo-input">Choose Photo...</label>
-            <input type="file" id="photo-input" accept="image/*" onchange="handleFileUpload(event)" />
-            <img id="uploaded-preview" class="preview-thumb" alt="Uploaded Flower Preview" />
-            <div id="inference-status" style="font-size: 0.9rem; color: var(--accent-crimson); font-weight: 600;"></div>
+          <div id="bouquetWorkspace" style="display:none;">
+            <div class="cropper-stage"><canvas id="bouquetCanvas"></canvas></div>
+            <div class="stem-chips" id="stemChips"></div>
           </div>
-
-          <!-- Identified Flower Specimen Card -->
-          <div id="predictions-area" style="display: none;">
-            <div id="classifier-specimen-card"></div>
-          </div>
-        </section>
-
-        <!-- TAB 2: ASK THE FLORIST (SEARCH & FILTER) -->
-        <section id="tab-florist" class="tab-section">
-          <div class="section-header">
-            <h2>Ask the Florist: Find the Right Flower</h2>
-            <p>Filter flowers by toxicity safety, whether they attract bees or butterflies, how you want to use them, color, season, or traditional meaning.</p>
-          </div>
-
-          <div class="filter-bar" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-            <input type="text" id="search-input" placeholder="Search name, meaning, use..." oninput="applyFloristFilters()" style="grid-column: 1 / -1;" />
-            <select id="filter-toxicity" onchange="applyFloristFilters()">
-              <option value="all">Safety: All Flowers</option>
-              <option value="no_poison_listed">✓ Safe / No Poison Warning</option>
-              <option value="has_poison_warning">⚠ Has Toxicity Warning</option>
-            </select>
-            <select id="filter-pollinators" onchange="applyFloristFilters()">
-              <option value="all">Bees &amp; Pollinators: All</option>
-              <option value="no_bees">Does NOT Attract Bees</option>
-              <option value="bees">Attracts Bees</option>
-              <option value="butterflies">Attracts Butterflies</option>
-              <option value="hummingbirds">Attracts Hummingbirds</option>
-            </select>
-            <select id="filter-uses" onchange="applyFloristFilters()">
-              <option value="all">Use: All Uses</option>
-              <option value="cut">Cut Flower (Vase &amp; Bouquet)</option>
-              <option value="fragrant">Fragrant</option>
-              <option value="patio">Patio / Pot / Indoor</option>
-              <option value="edible">Edible Uses</option>
-            </select>
-            <select id="filter-color" onchange="applyFloristFilters()">
-              <option value="all">Color: All Colors</option>
-              <option value="white">White</option>
-              <option value="pink">Pink</option>
-              <option value="red">Red / Burgundy</option>
-              <option value="purple">Purple / Lavender</option>
-              <option value="blue">Blue</option>
-              <option value="yellow">Gold / Yellow</option>
-              <option value="orange">Orange</option>
-            </select>
-            <select id="filter-season" onchange="applyFloristFilters()">
-              <option value="all">Season: All Seasons</option>
-              <option value="spring">Spring</option>
-              <option value="summer">Summer</option>
-              <option value="fall">Fall</option>
-              <option value="winter">Winter</option>
-            </select>
-            <select id="filter-meaning" onchange="applyFloristFilters()">
-              <option value="all">Meaning: All</option>
-              <option value="has_meaning">Has 1884 Meaning</option>
-            </select>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <p id="filter-count" style="font-weight: 600; color: var(--ink-muted); margin: 0;"></p>
-            <button type="button" onclick="resetFloristFilters()" style="background:none; border:1px solid var(--border-ink); padding:4px 12px; font-family:inherit; cursor:pointer; color:var(--ink-dark);">Reset Filters</button>
-          </div>
-          <div id="florist-results-grid" class="cards-grid"></div>
-        </section>
-
-        <!-- TAB 3: FLOWER DIRECTORY -->
-        <section id="tab-directory" class="tab-section">
-          <div class="section-header">
-            <h2>Botanical Directory (A–Z)</h2>
-            <p>Browse our complete floral catalog sorted alphabetically. Click any flower to open its safety profile, uses, and meaning.</p>
-          </div>
-          <div id="directory-grid" class="cards-grid"></div>
-        </section>
-
-      </main>
-
-      <!-- Right Wall Margin: 7 Pasted Flower Photos (F-L-O-R-I-N-A Set 2) Spaced Top to Bottom -->
-      <aside class="side-wall-col">
-        <div class="pasted-card" style="transform: rotate(2.3deg) translateX(4px);">
-          <img src="/assets/acrostic/f_forget_me_not_2.jpg" alt="Forget-Me-Not" />
         </div>
-        <div class="pasted-card" style="transform: rotate(-2.4deg) translateX(-5px);">
-          <img src="/assets/acrostic/l_lilac_purple_2.jpg" alt="Purple Lilac" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(1.9deg) translateX(5px);" onclick="openFlowerById(48)">
-          <img src="/assets/acrostic/o_ox_eye_2.jpg" alt="Ox-Eye Daisy" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(-1.7deg) translateX(-4px);">
-          <img src="/assets/acrostic/r_ragged_robin_2.jpg" alt="Ragged Robin" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(2.2deg) translateX(4px);">
-          <img src="/assets/acrostic/i_ivy_2.jpg" alt="English Ivy" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(-2.1deg) translateX(-5px);">
-          <img src="/assets/acrostic/n_nightshade_2.jpg" alt="Nightshade" />
-        </div>
-        <div class="pasted-card" style="transform: rotate(1.8deg) translateX(3px);">
-          <img src="/assets/acrostic/a_almond_flowering_2.jpg" alt="Flowering Almond" />
-        </div>
-      </aside>
+      </div>
 
-    </div>
+      <div id="scanResultArea"></div>
+    </section>
+
+    <!-- TAB 2: SEARCH & FILTER -->
+    <section id="tab-search" class="tab-panel">
+      <div class="card">
+        <h2 class="section-heading">Search &amp; Filter Plants</h2>
+        <p class="section-sub">Check plant safety before buying, gifting, or planting around pets, children, and pollinators.</p>
+
+        <div class="filter-row">
+          <input type="text" id="filterSearch" placeholder="Search by name, scientific name, or toxin..." />
+          <select id="filterSafety">
+            <option value="ALL">All Safety Levels</option>
+            <option value="SAFE_ALL">Safe for Humans &amp; Pets</option>
+            <option value="HAZARDOUS">Toxic or Fatal Only</option>
+            <option value="IRRITANT">Irritant Only</option>
+            <option value="POLLINATOR">Pollinator-Friendly</option>
+          </select>
+          <button class="btn" id="filterResetBtn">Reset</button>
+        </div>
+
+        <div id="filterCount" style="font-size:0.94rem; color:var(--ink-muted); margin-bottom:12px;"></div>
+        <div class="plant-grid" id="filterGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLANT DIRECTORY (A-Z) -->
+    <section id="tab-directory" class="tab-panel">
+      <div class="card">
+        <h2 class="section-heading">Plant Directory (A-Z)</h2>
+        <p class="section-sub">All {{ total_flowers }} verified species with ASPCA, NC State Extension, CSU, GBIF, and IUCN records.</p>
+        <div class="plant-grid" id="directoryGrid"></div>
+      </div>
+    </section>
 
     <footer>
-      <strong>FLORINA</strong> &middot; Digital Florist &amp; Botanical Companion &middot; &copy; 2026 by Angel Seraph
+      Informational safety guide only; contact a veterinarian or doctor immediately if ingestion is suspected.<br />
+      &copy; 2026 by Angel Seraph
     </footer>
-
   </div>
 
-  <!-- MODAL FOR VIEWING ANY FLOWER CARD -->
-  <div id="flower-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modal-specimen-body"></div>
+  <!-- MODAL: Printable Safety Tag -->
+  <div class="modal-backdrop" id="tagModal">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 class="section-heading" style="margin:0;">Printable Plant Safety Tag</h3>
+        <button class="btn btn-sm" onclick="closeModal('tagModal')">Close</button>
+      </div>
+      <p class="section-sub no-print" style="margin-bottom:10px;">For pot stakes, nursery stickers, or bouquet sleeves.</p>
+      <div id="tagModalContent"></div>
+      <div class="no-print" style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('tagModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save Tag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Emergency Vet / Clinic Identification Card -->
+  <div class="modal-backdrop" id="emergencyModal">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 class="section-heading" style="margin:0;">Emergency Vet &amp; Clinic Card</h3>
+        <button class="btn btn-sm" onclick="closeModal('emergencyModal')">Close</button>
+      </div>
+      <div id="emergencyModalContent"></div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px;">
+        <a class="btn btn-danger btn-sm" href="https://www.google.com/maps/search/emergency+vet+near+me" target="_blank" rel="noopener">Nearest Emergency Vet</a>
+        <a class="btn btn-sm" href="https://www.google.com/maps/search/emergency+medical+clinic+near+me" target="_blank" rel="noopener">Nearest Clinic</a>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">Print / Save Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Full Plant Safety Card from Directory/Search -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 class="section-heading" id="detailModalTitle" style="margin:0;">Plant Safety Card</h3>
+        <button class="btn btn-sm" onclick="closeModal('detailModal')">Close</button>
+      </div>
+      <div id="detailModalContent"></div>
     </div>
   </div>
 
   <script>
-    let ALL_FLOWERS = [];
+    let allFlowers = [];
+    let lastSingleImgSrc = '';
+    let showingGradcam = false;
 
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    const DEFAULT_HOUSEHOLD = { cats: true, dogs: true, children: true, pollinators: false };
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".chapter-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      if (btnEl) btnEl.classList.add("active");
+    function tierBadge(tier) {
+      const t = (tier || 'SAFE').toUpperCase();
+      return `<span class="badge badge-${t}">${t}</span>`;
     }
 
-    function format1884Meanings(meaningsObj) {
-      if (!meaningsObj || typeof meaningsObj !== "object") return "";
-      const entries = Object.entries(meaningsObj);
-      if (entries.length === 0) return "";
-      if (entries.length === 1) {
-        return `“${escapeHtml(entries[0][1])}”`;
-      }
-      return entries
-        .map(([k, v]) => `<strong>${escapeHtml(k)}:</strong> “${escapeHtml(v)}”`)
-        .join(" · ");
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // --- Main Tabs ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- Single vs Bouquet Mode Toggle ---
+    document.getElementById('modeSingleBtn').addEventListener('click', () => {
+      document.getElementById('modeSingleBtn').classList.add('active');
+      document.getElementById('modeBouquetBtn').classList.remove('active');
+      document.getElementById('singleModeArea').style.display = 'block';
+      document.getElementById('bouquetModeArea').style.display = 'none';
+    });
+    document.getElementById('modeBouquetBtn').addEventListener('click', () => {
+      document.getElementById('modeBouquetBtn').classList.add('active');
+      document.getElementById('modeSingleBtn').classList.remove('active');
+      document.getElementById('singleModeArea').style.display = 'none';
+      document.getElementById('bouquetModeArea').style.display = 'block';
+    });
+
+    function formatAffectedSummary(sp) {
+      if (!sp) return 'No known major toxicity';
+      const parts = [];
+      if (sp.children && sp.children !== 'SAFE') parts.push(`Humans (${sp.children.toLowerCase()})`);
+      if (sp.cats && sp.cats !== 'SAFE') parts.push(`Cats (${sp.cats.toLowerCase()})`);
+      if (sp.dogs && sp.dogs !== 'SAFE') parts.push(`Dogs (${sp.dogs.toLowerCase()})`);
+      if (!parts.length) return 'Safe for humans & pets';
+      return 'Risk to: ' + parts.join(' \u00b7 ');
     }
 
-    function isTrulyEdible(f) {
-      const attrs = f.ncsu_attributes || {};
-      const val = (attrs["Flower Value To Gardener"] || []).join(" ").toLowerCase();
-      const ed = (attrs["Edibility"] || []).join(" ").toLowerCase();
-      const sev = (attrs["Poison Severity"] || []).join(" ").toLowerCase();
-      if (val.includes("edible")) return true;
-      if (!ed || sev.length > 0) return false;
-      const nonEdiblePhrases = ["inedible", "toxic", "poisonous", "rash", "died out"];
-      return !nonEdiblePhrases.some(p => ed.includes(p));
+    // --- Printable Safety Tag ---
+    function showSafetyTag(flower) {
+      const sp = flower.safety_profile || {};
+      const disp = sp.disposal || {};
+      const toxin = flower.aspca_toxic_principles || sp.toxic_compound;
+      document.getElementById('tagModalContent').innerHTML = `
+        <div class="safety-tag-sheet">
+          <div style="display:flex; justify-content:space-between; align-items:start; border-bottom:1.5px solid #2c2018; padding-bottom:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#3b5a3f;">PLANT SAFETY TAG</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; line-height:1.1;">${escapeHtml(flower.display_name)}</div>
+              <div style="font-style:italic; color:#5a4636; font-size:0.95rem;">${escapeHtml(flower.scientific_name)}</div>
+            </div>
+            <div>${tierBadge(sp.overall_tier)}</div>
+          </div>
+          <p style="font-size:0.95rem; margin-bottom:6px;"><strong>Status:</strong> ${escapeHtml(flower.aspca_toxicity || formatAffectedSummary(sp))}</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;"><strong>Toxic Principles:</strong> ${escapeHtml(toxin)}</p>
+          <p style="font-size:0.92rem; padding:8px 10px; background:#f3ead8; border-radius:6px;"><strong>Safe Disposal (RHS / Extension):</strong> ${escapeHtml(disp.steps)}</p>
+        </div>
+      `;
+      openModal('tagModal');
     }
 
-    function renderSpecimenCardHtml(f) {
-      const attrs = f.ncsu_attributes || {};
-      const meaningsObj = f.gutenberg_1884_meanings || {};
-      const meaningHtml = format1884Meanings(meaningsObj);
-      const hasMeaning = Object.keys(meaningsObj).length > 0;
-      const names = f.all_names || {};
-      const links = f.verified_links || {};
+    // --- Emergency Vet & Clinic Card ---
+    function showEmergencyCard(flower, imgSrc) {
+      const sp = flower.safety_profile || {};
+      const toxin = flower.aspca_toxic_principles || sp.toxic_compound;
+      const signs = flower.aspca_clinical_signs || sp.symptoms;
 
-      const poisonSev = (attrs["Poison Severity"] || []).join(", ");
-      const poisonSym = (attrs["Poison Symptoms"] || []).join(" ");
-      const toxicPart = (attrs["Toxic Part"] || []).join(", ");
-      const edibility = (attrs["Edibility"] || []).join(" ");
-      const gardenerVal = (attrs["Flower Value To Gardener"] || []).join(", ");
-      const locations = (attrs["Landscape Location"] || []).join(", ");
-      const attracts = (attrs["Attracts"] || []).join(", ");
-      const bloomTime = (attrs["Flower Bloom Time"] || []).join(", ");
-      const colors = (attrs["Flower Color"] || []).join(", ");
-      const plantType = (attrs["Plant Type"] || []).join(", ");
+      document.getElementById('emergencyModalContent').innerHTML = `
+        <div style="border:2px solid #7c2529; border-radius:8px; padding:16px; background:#fff;">
+          <div style="display:flex; justify-content:space-between; align-items:start; border-bottom:1px solid #bfa98a; padding-bottom:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:#7c2529; text-transform:uppercase;">EMERGENCY PLANT IDENTIFICATION CARD</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700;">${escapeHtml(flower.display_name)}</div>
+              <div style="font-style:italic; color:#5a4636;">${escapeHtml(flower.scientific_name)} (${escapeHtml(flower.family || 'GBIF Verified')})</div>
+            </div>
+            ${tierBadge(sp.overall_tier)}
+          </div>
+          <div style="display:flex; gap:14px; align-items:start;">
+            ${imgSrc ? `<img src="${imgSrc}" style="width:105px; height:105px; object-fit:cover; border-radius:6px; border:1px solid #bfa98a; flex-shrink:0;" />` : ''}
+            <div style="font-size:0.95rem;">
+              <div><strong>${escapeHtml(flower.aspca_toxicity || formatAffectedSummary(sp))}</strong></div>
+              <div style="margin-top:5px;"><strong>Toxic Principles:</strong> ${escapeHtml(toxin)}</div>
+              <div style="margin-top:5px;"><strong>Clinical Signs:</strong> ${escapeHtml(signs)}</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; padding:10px 12px; background:#f9f2e1; border:1px solid #b08946; border-radius:6px; font-size:0.92rem;">
+            Do not treat at home. Symptoms can take hours or days to appear. Bring the physical plant sample and this card directly to a veterinarian or medical clinic.
+          </div>
+          <div style="margin-top:10px; font-size:0.86rem; color:#5a4636;">
+            Use <strong>Nearest Emergency Vet</strong>, <strong>Nearest Clinic</strong>, or
+            <a href="https://www.google.com/maps/search/poison+control+center+near+me" target="_blank" rel="noopener" style="color:#7c2529;">Find Nearest Poison Control Centre &#8599;</a>
+            for local emergency care anywhere in the world.
+          </div>
+        </div>
+      `;
+      openModal('emergencyModal');
+    }
 
-      const attractsBees = attracts.toLowerCase().includes("bee");
-      const iucnText = f.iucn_conservation_status || "Not Evaluated (NE)";
+    // --- Render Rich 4-Box Care & Safety Card (Verbatim GBIF + NC State + ASPCA + RHS Safe Disposal) ---
+    function buildReadMoreLinks(flower) {
+      const links = flower.verified_links || {};
+      const items = [];
+      if (links.gbif_url) items.push(`<a href="${escapeHtml(links.gbif_url)}" target="_blank" rel="noopener">Botanical Record (GBIF) &#8599;</a>`);
+      if (flower.ncsu_found && flower.ncsu_url) items.push(`<a href="${escapeHtml(flower.ncsu_url)}" target="_blank" rel="noopener">Plant Safety Profile (NC State) &#8599;</a>`);
+      if (flower.aspca_found && flower.aspca_url) items.push(`<a href="${escapeHtml(flower.aspca_url)}" target="_blank" rel="noopener">Pet Toxicity Record (ASPCA) &#8599;</a>`);
+      if (links.rhs_harmful_plants) items.push(`<a href="${escapeHtml(links.rhs_harmful_plants)}" target="_blank" rel="noopener">Harmful Plants &amp; Safe Disposal (RHS) &#8599;</a>`);
+      return items.length ? `<div class="read-more"><strong>Read More:</strong> ${items.join('')}</div>` : '';
+    }
 
-      let safetyBadge = "";
-      if (poisonSev) {
-        safetyBadge = `<span class="florist-badge badge-warn">⚠ Toxicity Alert: ${escapeHtml(poisonSev)} Severity</span>`;
-      } else if (f.ncsu_found) {
-        safetyBadge = `<span class="florist-badge badge-safe">✓ No Toxicity Warning Listed</span>`;
-      }
+    function buildRichCareGrid(flower) {
+      const attrs = flower.ncsu_attributes || {};
+      const sp = flower.safety_profile || {};
+      const disp = sp.disposal || {};
+      const names = flower.all_names || {};
 
-      let beeBadge = "";
-      if (f.ncsu_found) {
-        if (attractsBees) {
-          beeBadge = `<span class="florist-badge badge-neutral">🐝 Attracts Bees (${escapeHtml(attracts)})</span>`;
-        } else {
-          beeBadge = `<span class="florist-badge badge-safe">🌿 Does Not Attract Bees${attracts ? ' (Attracts: ' + escapeHtml(attracts) + ')' : ''}</span>`;
-        }
-      }
+      const poisonSym = (attrs['Poison Symptoms'] || []).join(' ');
+      const toxicPart = (attrs['Toxic Part'] || []).join(', ');
+      const edibility = (attrs['Edibility'] || []).join(' ');
+      const gardenerVal = (attrs['Flower Value To Gardener'] || []).join(', ');
+      const locations = (attrs['Landscape Location'] || []).join(', ');
+      const attracts = (attrs['Attracts'] || []).join(', ');
+      const bloomTime = (attrs['Flower Bloom Time'] || []).join(', ');
+      const colors = (attrs['Flower Color'] || []).join(', ');
+      const plantType = (attrs['Plant Type'] || []).join(', ');
+      const allCommon = (names.all_verified_common_names || []).slice(0, 8).join(' \u00b7 ');
+      const habitats = (flower.native_habitats || []).filter(h => h.length <= 45).slice(0, 8).join(', ');
+      const iucnText = flower.iucn_conservation_status || 'Not Evaluated (NE)';
 
-      const allCommon = (names.all_verified_common_names || []).slice(0, 8).join(" · ");
-      const habitats = (f.native_habitats || []).filter(h => h.length <= 45).slice(0, 8).join(", ");
+      const toxinText = flower.aspca_toxic_principles || sp.toxic_compound;
+      const symptomsText = flower.aspca_clinical_signs || poisonSym || sp.symptoms || 'None listed.';
 
       return `
-        <div class="specimen-card">
-          <div class="specimen-top">
-            <div>
-              <h3>${escapeHtml(f.display_name)}</h3>
-              <div class="latin-subtitle">${escapeHtml(f.scientific_name)}</div>
-            </div>
-            <div style="text-align:right; font-size:0.95rem; color:var(--ink-muted);">
-              Family: <strong>${escapeHtml(f.family || 'N/A')}</strong> · Order: <strong>${escapeHtml(f.order || 'N/A')}</strong>
-            </div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h4>Safety, Toxicity &amp; Edibility</h4>
+            <p><strong>${escapeHtml(flower.aspca_toxicity || formatAffectedSummary(sp))}</strong></p>
+            <p style="margin-top:4px;"><strong>Toxic Principles:</strong> ${escapeHtml(toxinText)}</p>
+            ${toxicPart ? `<p style="margin-top:4px;"><strong>Toxic Parts:</strong> ${escapeHtml(toxicPart)}</p>` : ''}
+            <p style="margin-top:4px;"><strong>Clinical Signs / Symptoms:</strong> ${escapeHtml(symptomsText)}</p>
+            <p style="margin-top:4px;"><strong>Edibility:</strong> ${escapeHtml(edibility || 'Not listed as edible.')}</p>
           </div>
 
-          <div class="badge-row">
-            ${safetyBadge}
-            ${beeBadge}
-            <span class="florist-badge badge-neutral">Conservation: ${escapeHtml(iucnText)}</span>
+          <div class="detail-box">
+            <h4>Safe Handling &amp; Disposal</h4>
+            <p><strong>${escapeHtml(disp.title || 'Safe Disposal')}:</strong> ${escapeHtml(disp.steps || '')}</p>
           </div>
 
-          <div class="florist-grid">
-            <div class="florist-box">
-              <h4>📜 Flower Meaning &amp; Names</h4>
-              <div class="kv-line">
-                <strong>1884 Meaning:</strong>
-                ${hasMeaning
-                  ? `<span style="font-style:italic; color:var(--accent-crimson); font-weight:600;">${meaningHtml}</span>`
-                  : `<span style="color:var(--ink-muted);">Not listed in the 1884 dictionary.</span>`
-                }
-              </div>
-              <div class="kv-line"><strong>Also Known As:</strong> ${escapeHtml(allCommon || f.display_name)}</div>
-            </div>
-
-            <div class="florist-box">
-              <h4>⚕️ Safety, Toxicity &amp; Edibility</h4>
-              ${poisonSev ? `<div class="kv-line"><strong>Poison Severity:</strong> <span style="color:var(--accent-warn); font-weight:700;">${escapeHtml(poisonSev)}</span></div>` : ''}
-              ${toxicPart ? `<div class="kv-line"><strong>Toxic Parts:</strong> ${escapeHtml(toxicPart)}</div>` : ''}
-              ${poisonSym ? `<div class="kv-line"><strong>Symptoms if Ingested/Touched:</strong> ${escapeHtml(poisonSym)}</div>` : ''}
-              ${(!poisonSev && !toxicPart && !poisonSym) ? `<div class="kv-line"><strong>Safety Note:</strong> ${f.ncsu_found ? 'No poison warnings reported on NC State.' : 'Not indexed in NC State toxicity records.'}</div>` : ''}
-              <div class="kv-line"><strong>Edibility:</strong> ${escapeHtml(edibility || 'Not listed as edible.')}</div>
-            </div>
-
-            <div class="florist-box">
-              <h4>💐 Uses, Pollinators &amp; Season</h4>
-              <div class="kv-line"><strong>Best Uses:</strong> ${escapeHtml(gardenerVal || 'Ornamental bloom')}</div>
-              <div class="kv-line"><strong>Where to Keep / Grow:</strong> ${escapeHtml(locations || 'Garden / Floral display')}</div>
-              <div class="kv-line"><strong>Attracts:</strong> ${escapeHtml(attracts || 'None specifically listed')}</div>
-              <div class="kv-line"><strong>Bloom Season &amp; Colors:</strong> ${escapeHtml(bloomTime || 'Seasonal')} ${colors ? ' · Colors: ' + escapeHtml(colors) : ''}</div>
-              ${plantType ? `<div class="kv-line"><strong>Plant Type:</strong> ${escapeHtml(plantType)}</div>` : ''}
-            </div>
-
-            <div class="florist-box">
-              <h4>🌍 Origin &amp; Florist Notes</h4>
-              <div class="kv-line"><strong>Native Regions:</strong> ${escapeHtml(habitats || 'Cultivated worldwide')}</div>
-              ${f.ncsu_summary
-                ? `<div class="kv-line"><strong>About This Plant:</strong> ${escapeHtml(f.ncsu_summary)}</div>`
-                : ''
-              }
-            </div>
+          <div class="detail-box">
+            <h4>Uses, Pollinators &amp; Season</h4>
+            <p><strong>Best Uses:</strong> ${escapeHtml(gardenerVal || 'Ornamental bloom')}</p>
+            <p style="margin-top:4px;"><strong>Where to Keep / Grow:</strong> ${escapeHtml(locations || 'Garden / Floral display')}</p>
+            <p style="margin-top:4px;"><strong>Attracts:</strong> ${escapeHtml(attracts || (sp.pollinator || {}).summary || 'None specifically listed')}</p>
+            <p style="margin-top:4px;"><strong>Bloom Season &amp; Colors:</strong> ${escapeHtml(bloomTime || 'Seasonal')}${colors ? ' &middot; Colors: ' + escapeHtml(colors) : ''}</p>
+            ${plantType ? `<p style="margin-top:4px;"><strong>Plant Type:</strong> ${escapeHtml(plantType)}</p>` : ''}
           </div>
 
-          <div class="source-links-bar">
-            <strong style="align-self:center; font-size:0.9rem;">Read More:</strong>
-            ${links.gbif_url ? `<a class="source-link" href="${escapeHtml(links.gbif_url)}" target="_blank" rel="noopener">Botanical Record (GBIF) ↗</a>` : ''}
-            ${f.ncsu_found && f.ncsu_url ? `<a class="source-link" href="${escapeHtml(f.ncsu_url)}" target="_blank" rel="noopener">Plant Safety Profile (NC State) ↗</a>` : ''}
-            ${links.gutenberg_1884_url ? `<a class="source-link" href="${escapeHtml(links.gutenberg_1884_url)}" target="_blank" rel="noopener">1884 Language of Flowers ↗</a>` : ''}
+          <div class="detail-box">
+            <h4>Origin, Names &amp; Plant Notes</h4>
+            <p><strong>Also Known As:</strong> ${escapeHtml(allCommon || flower.display_name)}</p>
+            <p style="margin-top:4px;"><strong>Native Regions:</strong> ${escapeHtml(habitats || 'Cultivated worldwide')}</p>
+            <p style="margin-top:4px;"><strong>Conservation (IUCN):</strong> ${escapeHtml(iucnText)}</p>
+            ${flower.ncsu_summary ? `<p style="margin-top:4px;"><strong>About This Plant:</strong> ${escapeHtml(flower.ncsu_summary)}</p>` : ''}
           </div>
         </div>
       `;
     }
 
-    async function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+    function renderSingleResult(data) {
+      showingGradcam = false;
+      const top = data.top_prediction;
+      const flower = top.flower || {};
+      const sp = flower.safety_profile || {};
+      const triage = data.triage || {};
 
-      const preview = document.getElementById("uploaded-preview");
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
+      const lookalikeHtml = (triage.lookalike_warnings && triage.lookalike_warnings.length)
+        ? `
+          <div class="lookalike-box">
+            <h4>Caution: Toxic Look-Alike Detected</h4>
+            <p style="font-size:0.95rem;">To err on the side of caution, check these hazardous look-alike candidates before keeping this plant indoors:</p>
+            ${triage.lookalike_warnings.map(w => `
+              <div class="lookalike-row">
+                <strong>${escapeHtml(w.display_name)}</strong> <em>(${escapeHtml(w.scientific_name)})</em>
+                ${tierBadge(w.effective_tier)} <span class="badge badge-soft">${w.confidence}%</span>
+                <div style="color:var(--ink-muted); margin-top:2px;">${escapeHtml((w.safety_profile || {}).triage_headline || '')}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
 
-      document.getElementById("predictions-area").style.display = "none";
-      const status = document.getElementById("inference-status");
-      status.textContent = "Identifying flower...";
+      document.getElementById('scanResultArea').innerHTML = `
+        <div class="card">
+          <div class="triage-strip triage-${triage.severity_level}">
+            <div>${tierBadge(triage.severity_level)}</div>
+            <div class="triage-headline">${escapeHtml(triage.headline)}</div>
+            <div>${escapeHtml(triage.urgent_action)}</div>
+          </div>
 
-      const formData = new FormData();
-      formData.append("file", file);
+          <div class="care-header">
+            <div class="photo-frame">
+              <img id="resultPreviewImg" src="${lastSingleImgSrc}" alt="${escapeHtml(flower.display_name)}" />
+            </div>
+            <div>
+              <div class="species-name">${escapeHtml(flower.display_name)}</div>
+              <div class="species-sci">${escapeHtml(flower.scientific_name)} &middot; Family: <strong>${escapeHtml(flower.family || 'N/A')}</strong> &middot; Order: <strong>${escapeHtml(flower.order || 'N/A')}</strong></div>
+              <p style="margin-bottom:10px; font-weight:600;">${escapeHtml(formatAffectedSummary(sp))}</p>
 
+              <div class="action-bar" style="margin-top:8px; padding-top:10px;">
+                <button class="btn btn-primary btn-sm" id="btnOpenTag">Printable Safety Tag</button>
+                <button class="btn btn-danger btn-sm" id="btnOpenEmergency">Emergency Vet / Clinic Card</button>
+                <a class="btn btn-sm" href="https://www.google.com/maps/search/emergency+vet+near+me" target="_blank" rel="noopener">Nearest Emergency Vet</a>
+              </div>
+            </div>
+          </div>
+
+          ${lookalikeHtml}
+          ${buildRichCareGrid(flower)}
+          ${buildReadMoreLinks(flower)}
+        </div>
+      `;
+
+      document.getElementById('btnOpenTag').onclick = () => showSafetyTag(flower);
+      document.getElementById('btnOpenEmergency').onclick = () =>
+        showEmergencyCard(flower, lastSingleImgSrc);
+    }
+
+    // --- Single Upload & Sample Handlers ---
+    const singleDropzone = document.getElementById('singleDropzone');
+    const singleFileInput = document.getElementById('singleFileInput');
+
+    singleDropzone.addEventListener('click', () => singleFileInput.click());
+    singleDropzone.addEventListener('dragover', e => { e.preventDefault(); singleDropzone.classList.add('dragover'); });
+    singleDropzone.addEventListener('dragleave', () => singleDropzone.classList.remove('dragover'));
+    singleDropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      singleDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) classifyFile(e.dataTransfer.files[0]);
+    });
+    singleFileInput.addEventListener('change', () => {
+      if (singleFileInput.files && singleFileInput.files[0]) classifyFile(singleFileInput.files[0]);
+    });
+
+    function showScanLoading(msg) {
+      document.getElementById('scanResultArea').innerHTML = `
+        <div class="card center-msg">
+          <div class="spinner"></div>
+          <p style="margin-top:10px;">${escapeHtml(msg)}</p>
+        </div>
+      `;
+    }
+
+    async function classifySample(filename) {
+      showScanLoading('Checking plant safety profile...');
+      lastSingleImgSrc = '/sample_images/' + filename;
       try {
-        const res = await fetch("/api/classify", {
-          method: "POST",
-          body: formData
+        const res = await fetch('/api/classify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sample_filename: filename, household: DEFAULT_HOUSEHOLD, include_gradcam: true }),
         });
         const data = await res.json();
-        status.textContent = "";
-        displayPredictions(data);
+        if (!res.ok) throw new Error(data.error || 'Classification failed');
+        renderSingleResult(data);
       } catch (err) {
-        status.textContent = "Could not process image. Please try another photo.";
-      } finally {
-        event.target.value = "";
+        document.getElementById('scanResultArea').innerHTML = `<div class="card"><div class="triage-strip triage-TOXIC">Error: ${escapeHtml(err.message)}</div></div>`;
       }
     }
 
-    function displayPredictions(data) {
-      if (data.error) {
-        alert(data.error);
-        return;
-      }
-      const preds = data.predictions || [];
-      if (preds.length > 0) {
-        document.getElementById("predictions-area").style.display = "block";
-        const CONFIDENCE_THRESHOLD = 60;
-        if (preds[0].confidence < CONFIDENCE_THRESHOLD) {
-          document.getElementById("classifier-specimen-card").innerHTML = `
-            <div class="specimen-card" style="text-align:center;">
-              <h3>We couldn't identify this flower with confidence</h3>
-              <p style="color:var(--ink-muted); margin-top:8px;">
-                Try a clear, close-up photo where the bloom fills most of the frame,
-                or browse the Flower Directory to find it by name.
-              </p>
-            </div>`;
-          return;
-        }
-        document.getElementById("classifier-specimen-card").innerHTML =
-          renderSpecimenCardHtml(preds[0].flower);
+    async function classifyFile(file) {
+      showScanLoading('Checking plant safety profile...');
+      const reader = new FileReader();
+      reader.onload = e => { lastSingleImgSrc = e.target.result; };
+      reader.readAsDataURL(file);
+
+      const form = new FormData();
+      form.append('file', file);
+      form.append('household', JSON.stringify(DEFAULT_HOUSEHOLD));
+      form.append('include_gradcam', 'true');
+
+      try {
+        const res = await fetch('/api/classify', { method: 'POST', body: form });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Classification failed');
+        renderSingleResult(data);
+      } catch (err) {
+        document.getElementById('scanResultArea').innerHTML = `<div class="card"><div class="triage-strip triage-TOXIC">Error: ${escapeHtml(err.message)}</div></div>`;
       }
     }
 
-    function createMiniCardHtml(f) {
-      const attrs = f.ncsu_attributes || {};
-      const meaningsObj = f.gutenberg_1884_meanings || {};
-      const meaningEntries = Object.entries(meaningsObj);
-      const firstMeaning = meaningEntries.length > 0 ? meaningEntries[0][1] : "";
-      const poisonSev = (attrs["Poison Severity"] || []).join(", ");
-      const attracts = (attrs["Attracts"] || []).join(", ");
-      const valGardener = (attrs["Flower Value To Gardener"] || []).join(", ");
+    // --- Mixed Bouquet Cropper & Auditor ---
+    const bouquetFileInput = document.getElementById('bouquetFileInput');
+    const bouquetCanvas = document.getElementById('bouquetCanvas');
+    const bCtx = bouquetCanvas.getContext('2d');
+    let bouquetImg = null, boxes = [], drawing = false;
+    let startX = 0, startY = 0, currX = 0, currY = 0;
 
-      let safetyLabel = `<span style="color:var(--ink-muted);">Safety Not Indexed</span>`;
-      if (poisonSev) {
-        safetyLabel = `<span style="color:var(--accent-warn); font-weight:700;">⚠ Toxic (${escapeHtml(poisonSev)})</span>`;
-      } else if (f.ncsu_found) {
-        safetyLabel = `<span style="color:var(--accent-sage);">✓ Safe / No Warning</span>`;
+    bouquetFileInput.addEventListener('change', () => {
+      const file = bouquetFileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          bouquetImg = img;
+          boxes = [];
+          const maxW = Math.min(720, window.innerWidth - 80);
+          const scale = Math.min(1, maxW / img.width, 460 / img.height);
+          bouquetCanvas.width = Math.round(img.width * scale);
+          bouquetCanvas.height = Math.round(img.height * scale);
+          document.getElementById('bouquetWorkspace').style.display = 'block';
+          document.getElementById('addFullFrameBtn').disabled = false;
+          document.getElementById('clearBoxesBtn').disabled = false;
+          redrawBouquet();
+          renderStemChips();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function getCanvasCoords(e) {
+      const rect = bouquetCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (bouquetCanvas.width / rect.width),
+        y: (cy - rect.top) * (bouquetCanvas.height / rect.height),
+      };
+    }
+
+    function startDraw(e) {
+      if (!bouquetImg || boxes.length >= 10) return;
+      e.preventDefault();
+      drawing = true;
+      const pt = getCanvasCoords(e);
+      startX = currX = pt.x; startY = currY = pt.y;
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pt = getCanvasCoords(e);
+      currX = pt.x; currY = pt.y;
+      redrawBouquet();
+    }
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      const x = Math.min(startX, currX), y = Math.min(startY, currY);
+      const w = Math.abs(currX - startX), h = Math.abs(currY - startY);
+      if (w > 22 && h > 22) boxes.push({ x, y, w, h });
+      redrawBouquet();
+      renderStemChips();
+    }
+
+    bouquetCanvas.addEventListener('mousedown', startDraw);
+    bouquetCanvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    bouquetCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    bouquetCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function redrawBouquet() {
+      if (!bouquetImg) return;
+      bCtx.clearRect(0, 0, bouquetCanvas.width, bouquetCanvas.height);
+      bCtx.drawImage(bouquetImg, 0, 0, bouquetCanvas.width, bouquetCanvas.height);
+      boxes.forEach((b, i) => {
+        bCtx.strokeStyle = '#3b5a3f';
+        bCtx.lineWidth = 3;
+        bCtx.strokeRect(b.x, b.y, b.w, b.h);
+        bCtx.fillStyle = '#2c2018';
+        bCtx.fillRect(b.x, Math.max(0, b.y - 22), 78, 22);
+        bCtx.fillStyle = '#faf5e8';
+        bCtx.font = 'bold 12px Georgia, serif';
+        bCtx.fillText(`Bloom #${i + 1}`, b.x + 6, Math.max(15, b.y - 6));
+      });
+      if (drawing) {
+        bCtx.strokeStyle = '#b08946';
+        bCtx.lineWidth = 2.5;
+        bCtx.setLineDash([6, 4]);
+        bCtx.strokeRect(Math.min(startX, currX), Math.min(startY, currY), Math.abs(currX - startX), Math.abs(currY - startY));
+        bCtx.setLineDash([]);
       }
+    }
 
-      return `
-        <div class="mini-flower-card" onclick="openFlowerById(${f.class_id})">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:baseline;">
-              <h4>${escapeHtml(f.display_name)}</h4>
-              <span style="font-size:0.78rem; color:var(--ink-faint);">${escapeHtml(f.family || '')}</span>
+    function renderStemChips() {
+      document.getElementById('runBouquetAuditBtn').disabled = boxes.length === 0;
+      document.getElementById('stemChips').innerHTML = boxes.map((b, i) => `
+        <span class="stem-chip">Bloom #${i + 1} <button onclick="removeBox(${i})">&times;</button></span>
+      `).join('');
+    }
+    window.removeBox = idx => { boxes.splice(idx, 1); redrawBouquet(); renderStemChips(); };
+
+    document.getElementById('addFullFrameBtn').addEventListener('click', () => {
+      if (!bouquetImg || boxes.length >= 10) return;
+      boxes.push({ x: 0, y: 0, w: bouquetCanvas.width, h: bouquetCanvas.height });
+      redrawBouquet(); renderStemChips();
+    });
+    document.getElementById('clearBoxesBtn').addEventListener('click', () => {
+      boxes = []; redrawBouquet(); renderStemChips();
+      document.getElementById('scanResultArea').innerHTML = '';
+    });
+
+    document.getElementById('runBouquetAuditBtn').addEventListener('click', async () => {
+      if (!bouquetImg || !boxes.length) return;
+      showScanLoading(`Auditing ${boxes.length} marked bloom(s)...`);
+
+      const sx = bouquetImg.width / bouquetCanvas.width;
+      const sy = bouquetImg.height / bouquetCanvas.height;
+      const stems = boxes.map((b, i) => {
+        const tmp = document.createElement('canvas');
+        const sw = Math.max(1, Math.round(b.w * sx));
+        const sh = Math.max(1, Math.round(b.h * sy));
+        tmp.width = sw; tmp.height = sh;
+        tmp.getContext('2d').drawImage(bouquetImg, Math.round(b.x * sx), Math.round(b.y * sy), sw, sh, 0, 0, sw, sh);
+        return { label: `Bloom #${i + 1}`, image_base64: tmp.toDataURL('image/jpeg', 0.92) };
+      });
+
+      try {
+        const res = await fetch('/api/audit-bouquet', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stems, household: DEFAULT_HOUSEHOLD, include_gradcam: true }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Bouquet audit failed');
+
+        const s = data.summary;
+        let stripClass = 'triage-SAFE';
+        if (s.overall_verdict === 'FATAL_REMOVE_IMMEDIATELY') stripClass = 'triage-FATAL';
+        else if (s.overall_verdict === 'ACTION_REQUIRED_REMOVE') stripClass = 'triage-TOXIC';
+        else if (s.overall_verdict === 'VERIFY_UNCERTAIN_STEMS') stripClass = 'triage-CAUTION';
+        else if (s.overall_verdict === 'CAUTION_IRRITANTS') stripClass = 'triage-IRRITANT';
+
+        const rows = data.stems.map((st, idx) => {
+          const top = st.top_prediction;
+          const f = top.flower || {};
+          const sp = f.safety_profile || {};
+          const t = st.triage;
+          return `
+            <div class="detail-box" style="display:flex; gap:14px; align-items:start;">
+              <img src="${stems[idx].image_base64}" style="width:88px; height:88px; object-fit:cover; border-radius:6px; border:1px solid var(--border-ink); flex-shrink:0;" />
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <strong>${escapeHtml(st.stem_label)}: ${escapeHtml(f.display_name)}</strong>
+                  ${tierBadge(t.severity_level)}
+                </div>
+                <div style="font-size:0.9rem; font-style:italic; color:var(--ink-muted);">${escapeHtml(f.scientific_name)}</div>
+                <p style="font-size:0.94rem; margin-top:4px;">${escapeHtml(t.headline)}</p>
+                <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-sm" onclick="showSafetyTagById(${f.class_id})">Safety Tag</button>
+                  <button class="btn btn-sm" onclick="showEmergencyById(${f.class_id})">Emergency Card</button>
+                </div>
+              </div>
             </div>
-            <div class="mini-latin">${escapeHtml(f.scientific_name)}</div>
-            ${firstMeaning
-              ? `<div style="font-size:0.9rem; margin-bottom:6px; color:var(--accent-crimson);"><strong>1884 Meaning:</strong> <em>“${escapeHtml(firstMeaning)}”</em></div>`
-              : ''
-            }
-            ${valGardener ? `<div style="font-size:0.84rem; color:var(--ink-dark);"><strong>Uses:</strong> ${escapeHtml(valGardener)}</div>` : ''}
-            ${attracts ? `<div style="font-size:0.84rem; color:var(--ink-dark);"><strong>Attracts:</strong> ${escapeHtml(attracts)}</div>` : ''}
+          `;
+        }).join('');
+
+        document.getElementById('scanResultArea').innerHTML = `
+          <div class="card">
+            <div class="triage-strip ${stripClass}">
+              <div class="triage-headline">${escapeHtml(s.headline)}</div>
+              <p>${escapeHtml(s.action)}</p>
+            </div>
+            <div style="display:grid; gap:12px;">${rows}</div>
           </div>
-          <div style="margin-top:10px; padding-top:6px; border-top:1px dashed #dfd0b6; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
-            ${safetyLabel}
-            <span style="color:var(--accent-crimson); font-weight:600;">View Guide →</span>
+        `;
+      } catch (err) {
+        document.getElementById('scanResultArea').innerHTML = `<div class="card"><div class="triage-strip triage-TOXIC">Error: ${escapeHtml(err.message)}</div></div>`;
+      }
+    });
+
+    // --- Search, Filter & A-Z Directory ---
+    function tileHtml(f) {
+      const sp = f.safety_profile || {};
+      return `
+        <div class="plant-tile" onclick="openFlowerDetail(${f.class_id})">
+          <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+            <div class="tile-name">${escapeHtml(f.display_name)}</div>
+            ${tierBadge(sp.overall_tier)}
           </div>
+          <div class="tile-sci">${escapeHtml(f.scientific_name)}</div>
+          <div style="margin-top:6px; font-size:0.86rem; color:var(--ink-muted);">${escapeHtml(formatAffectedSummary(sp))}</div>
         </div>
       `;
     }
 
-    function resetFloristFilters() {
-      document.getElementById("search-input").value = "";
-      document.getElementById("filter-toxicity").value = "all";
-      document.getElementById("filter-pollinators").value = "all";
-      document.getElementById("filter-uses").value = "all";
-      document.getElementById("filter-color").value = "all";
-      document.getElementById("filter-season").value = "all";
-      document.getElementById("filter-meaning").value = "all";
-      applyFloristFilters();
+    async function loadFlowers() {
+      try {
+        const res = await fetch('/api/flowers');
+        const data = await res.json();
+        allFlowers = (data.flowers || []).sort((a, b) => a.display_name.localeCompare(b.display_name));
+        document.getElementById('directoryGrid').innerHTML = allFlowers.map(tileHtml).join('');
+        renderFiltered();
+      } catch (e) {
+        document.getElementById('filterGrid').innerHTML = '<p>Could not load species database.</p>';
+      }
     }
 
-    function applyFloristFilters() {
-      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
-      const tox = document.getElementById("filter-toxicity").value;
-      const poll = document.getElementById("filter-pollinators").value;
-      const use = document.getElementById("filter-uses").value;
-      const color = document.getElementById("filter-color").value;
-      const season = document.getElementById("filter-season").value;
-      const mean = document.getElementById("filter-meaning").value;
-
-      const filtered = ALL_FLOWERS.filter(f => {
-        const attrs = f.ncsu_attributes || {};
-        const meaningsObj = f.gutenberg_1884_meanings || {};
-        const hasMeaning = Object.keys(meaningsObj).length > 0;
-        const poisonSev = (attrs["Poison Severity"] || []).join(" ").toLowerCase();
-        const attracts = (attrs["Attracts"] || []).join(" ").toLowerCase();
-        const valGardener = (attrs["Flower Value To Gardener"] || []).join(" ").toLowerCase();
-        const locations = (attrs["Landscape Location"] || []).join(" ").toLowerCase();
-        const colors = (attrs["Flower Color"] || []).join(" ").toLowerCase();
-        const bloomTime = (attrs["Flower Bloom Time"] || []).join(" ").toLowerCase();
-
-        if (tox === "no_poison_listed" && (!f.ncsu_found || poisonSev.length > 0)) return false;
-        if (tox === "has_poison_warning" && poisonSev.length === 0) return false;
-
-        if (poll === "no_bees" && (!f.ncsu_found || attracts.includes("bee"))) return false;
-        if (poll === "bees" && !attracts.includes("bee")) return false;
-        if (poll === "butterflies" && !attracts.includes("butterfl")) return false;
-        if (poll === "hummingbirds" && !attracts.includes("hummingbird")) return false;
-
-        if (use === "cut" && !valGardener.includes("cut")) return false;
-        if (use === "fragrant" && !valGardener.includes("fragrant")) return false;
-        if (use === "patio" && !(locations.includes("patio") || locations.includes("container") || locations.includes("houseplant") || locations.includes("hanging"))) return false;
-        if (use === "edible" && !isTrulyEdible(f)) return false;
-
-        if (color !== "all" && !colors.includes(color)) return false;
-        if (season !== "all" && !bloomTime.includes(season)) return false;
-
-        if (mean === "has_meaning" && !hasMeaning) return false;
-
+    function renderFiltered() {
+      const q = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+      const mode = document.getElementById('filterSafety').value;
+      const list = allFlowers.filter(f => {
+        const sp = f.safety_profile || {};
         if (q) {
-          const searchableParts = [
-            f.display_name,
-            f.scientific_name,
-            f.family,
-            f.order,
-            f.ncsu_summary,
-            ...((f.all_names && f.all_names.all_verified_common_names) || []),
-            ...Object.keys(meaningsObj),
-            ...Object.values(meaningsObj),
-            ...(f.native_habitats || []),
-            ...Object.values(attrs).flat()
-          ];
-          const hay = searchableParts.filter(Boolean).join(" ").toLowerCase();
+          const hay = `${f.display_name} ${f.scientific_name} ${sp.toxic_compound || ''} ${sp.symptoms || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
+        if (mode === 'SAFE_ALL') return sp.overall_tier === 'SAFE';
+        if (mode === 'HAZARDOUS') return sp.overall_tier === 'TOXIC' || sp.overall_tier === 'FATAL';
+        if (mode === 'IRRITANT') return sp.overall_tier === 'IRRITANT';
+        if (mode === 'POLLINATOR') return Boolean((sp.pollinator || {}).pollinator_friendly);
         return true;
       });
-
-      document.getElementById("filter-count").textContent =
-        `Showing ${filtered.length} of ${ALL_FLOWERS.length} flowers:`;
-      document.getElementById("florist-results-grid").innerHTML =
-        filtered.map(createMiniCardHtml).join("");
+      document.getElementById('filterCount').textContent = `Showing ${list.length} of ${allFlowers.length} verified species`;
+      document.getElementById('filterGrid').innerHTML = list.map(tileHtml).join('');
     }
 
-    function openFlowerById(classId) {
-      const f = ALL_FLOWERS.find(item => item.class_id === classId);
+    function findFlowerById(cid) { return allFlowers.find(x => x.class_id === cid); }
+    window.showSafetyTagById = cid => { const f = findFlowerById(cid); if (f) showSafetyTag(f); };
+    window.showEmergencyById = cid => { const f = findFlowerById(cid); if (f) showEmergencyCard(f, '', []); };
+
+    window.openFlowerDetail = cid => {
+      const f = findFlowerById(cid);
       if (!f) return;
-      document.getElementById("modal-specimen-body").innerHTML = renderSpecimenCardHtml(f);
-      document.getElementById("flower-modal").classList.add("open");
-    }
+      const sp = f.safety_profile || {};
+      document.getElementById('detailModalTitle').textContent = f.display_name;
+      document.getElementById('detailModalContent').innerHTML = `
+        <div class="species-sci" style="margin-bottom:10px;">${escapeHtml(f.scientific_name)} &middot; Family: <strong>${escapeHtml(f.family || 'N/A')}</strong> &middot; Order: <strong>${escapeHtml(f.order || 'N/A')}</strong></div>
+        <div class="triage-strip triage-${sp.overall_tier}">
+          <div>${tierBadge(sp.overall_tier)}</div>
+          <div class="triage-headline">${escapeHtml(sp.triage_headline)}</div>
+          <div style="font-weight:600;">${escapeHtml(formatAffectedSummary(sp))}</div>
+        </div>
+        ${buildRichCareGrid(f)}
+        <div class="action-bar">
+          <button class="btn btn-primary btn-sm" onclick="closeModal('detailModal'); showSafetyTagById(${f.class_id})">Printable Safety Tag</button>
+          <button class="btn btn-danger btn-sm" onclick="closeModal('detailModal'); showEmergencyById(${f.class_id})">Emergency Vet / Clinic Card</button>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/emergency+vet+near+me" target="_blank" rel="noopener">Nearest Emergency Vet</a>
+        </div>
+        ${buildReadMoreLinks(f)}
+      `;
+      openModal('detailModal');
+    };
 
-    function closeModal() {
-      document.getElementById("flower-modal").classList.remove("open");
-    }
+    document.getElementById('filterSearch').addEventListener('input', renderFiltered);
+    document.getElementById('filterSafety').addEventListener('change', renderFiltered);
+    document.getElementById('filterResetBtn').addEventListener('click', () => {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterSafety').value = 'ALL';
+      renderFiltered();
+    });
 
-    async function initFlorina() {
-      const res = await fetch("/api/flowers");
-      const data = await res.json();
-      ALL_FLOWERS = data.flowers || [];
-
-      applyFloristFilters();
-      const sortedAZ = [...ALL_FLOWERS].sort((a, b) =>
-        (a.display_name || "").localeCompare(b.display_name || "")
-      );
-      document.getElementById("directory-grid").innerHTML =
-        sortedAZ.map(createMiniCardHtml).join("");
-    }
-
-    window.addEventListener("DOMContentLoaded", initFlorina);
+    loadFlowers();
   </script>
 </body>
 </html>

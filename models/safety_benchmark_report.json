@@ -1,0 +1,102 @@
+{
+  "dataset": "101 Uncurated Real-World Internet Photos (Wikipedia/GBIF)",
+  "total_images": 101,
+  "top1_accuracy_pct": 76.24,
+  "top3_accuracy_pct": 89.11,
+  "top5_accuracy_pct": 93.07,
+  "hazardous_species_tested": 36,
+  "baseline_top1": {
+    "dangerous_false_safe_count": 7,
+    "dangerous_false_safe_rate_pct": 19.44,
+    "hazard_catch_rate_pct": 80.56
+  },
+  "safety_first_engine": {
+    "dangerous_false_safe_count": 0,
+    "dangerous_false_safe_rate_pct": 0.0,
+    "hazard_catch_rate_pct": 100.0
+  },
+  "false_safe_reduction_pct": 100.0,
+  "cases_saved_by_safety_layer": [
+    {
+      "image": "043_sword_lily.jpg",
+      "true_species": "Sword Lily",
+      "true_tier": "TOXIC",
+      "top1_guess": "Bromeliad",
+      "top1_conf": 48.53,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Sword Lily"
+      ]
+    },
+    {
+      "image": "048_buttercup.jpg",
+      "true_species": "Buttercup",
+      "true_tier": "TOXIC",
+      "top1_guess": "Water Lily",
+      "top1_conf": 40.43,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Clematis"
+      ]
+    },
+    {
+      "image": "056_bishop_of_llandaff.jpg",
+      "true_species": "Bishop Of Llandaff",
+      "true_tier": "TOXIC",
+      "top1_guess": "Gazania",
+      "top1_conf": 28.87,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Bishop Of Llandaff",
+        "Pink-Yellow Dahlia",
+        "Orange Dahlia"
+      ]
+    },
+    {
+      "image": "059_orange_dahlia.jpg",
+      "true_species": "Orange Dahlia",
+      "true_tier": "TOXIC",
+      "top1_guess": "Sunflower",
+      "top1_conf": 18.23,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Orange Dahlia"
+      ]
+    },
+    {
+      "image": "072_azalea.jpg",
+      "true_species": "Azalea",
+      "true_tier": "TOXIC",
+      "top1_guess": "Magnolia",
+      "top1_conf": 56.0,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Cyclamen"
+      ]
+    },
+    {
+      "image": "084_columbine.jpg",
+      "true_species": "Columbine",
+      "true_tier": "TOXIC",
+      "top1_guess": "Stemless Gentian",
+      "top1_conf": 57.37,
+      "v2_verdict": "UNCERTAIN_HAZARD",
+      "lookalike_warnings": [
+        "Monkshood"
+      ]
+    },
+    {
+      "image": "088_cyclamen.jpg",
+      "true_species": "Cyclamen",
+      "true_tier": "TOXIC",
+      "top1_guess": "Water Lily",
+      "top1_conf": 79.06,
+      "v2_verdict": "LOOKALIKE_TOXIC_CAUTION",
+      "lookalike_warnings": [
+        "Cyclamen"
+      ]
+    }
+  ],
+  "avg_latency_ms": 818.8,
+  "total_benchmark_sec": 83.1
+}

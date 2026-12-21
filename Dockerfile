@@ -7,10 +7,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py model_engine.py ./
 COPY templates ./templates
-COPY assets ./assets
 COPY data/flowers_102_verified.json ./data/flowers_102_verified.json
-COPY models/mobilenetv3_flowers102_320.keras ./models/mobilenetv3_flowers102_320.keras
+COPY models/mobilenetv3_flowers102_320_v4.keras ./models/mobilenetv3_flowers102_320_v4.keras
 COPY models/training_history_v3_320.json ./models/training_history_v3_320.json
+COPY models/safety_benchmark_report.json ./models/safety_benchmark_report.json
 
 EXPOSE 7860
 
